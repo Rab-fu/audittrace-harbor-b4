@@ -3,45 +3,47 @@
 platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.12
 cachedir: .pytest_cache
 rootdir: /tests
-collecting ... collected 27 items
+collecting ... collected 29 items
 
 ../tests/test_outputs.py::test_m1_parse_valid_traceparent PASSED         [  3%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[] PASSED    [  7%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[ff-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01] PASSED [ 11%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[01-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01] PASSED [ 14%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-00000000000000000000000000000000-00f067aa0ba902b7-01] PASSED [ 18%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4bf92f3577b34da6a3ce929d0e0e4736-0000000000000000-01] PASSED [ 22%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4BF92F3577B34DA6A3CE929D0E0E4736-00f067aa0ba902b7-01] PASSED [ 25%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-short-00f067aa0ba902b7-01] PASSED [ 29%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-zz] PASSED [ 33%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7] PASSED [ 37%]
-../tests/test_outputs.py::test_m1_child_context_preserves_trace_id_and_rotates_span PASSED [ 40%]
-../tests/test_outputs.py::test_m1_resolve_incoming_and_tracestate PASSED [ 44%]
-../tests/test_outputs.py::test_m2_mask_all_pii_types PASSED              [ 48%]
-../tests/test_outputs.py::test_m2_redact_preserves_trace_ids_and_amounts PASSED [ 51%]
-../tests/test_outputs.py::test_m2_structured_logger_emits_correlated_redacted_json PASSED [ 55%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[trace_id] PASSED [ 59%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[span_id] PASSED [ 62%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[order_id] PASSED [ 66%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[tx_id] PASSED [ 70%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[user_id] PASSED [ 74%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[account_id] PASSED [ 77%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[email] PASSED [ 81%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[phone] PASSED [ 85%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[unknown_label] PASSED [ 88%]
-../tests/test_outputs.py::test_m3_prometheus_escaping_and_histogram_tail PASSED [ 92%]
-../tests/test_outputs.py::test_m4_audit_chain_valid_and_detects_tampering PASSED [ 96%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[] PASSED    [  6%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[ff-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01] PASSED [ 10%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[01-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01] PASSED [ 13%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-00000000000000000000000000000000-00f067aa0ba902b7-01] PASSED [ 17%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4bf92f3577b34da6a3ce929d0e0e4736-0000000000000000-01] PASSED [ 20%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4BF92F3577B34DA6A3CE929D0E0E4736-00f067aa0ba902b7-01] PASSED [ 24%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-short-00f067aa0ba902b7-01] PASSED [ 27%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-zz] PASSED [ 31%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7] PASSED [ 34%]
+../tests/test_outputs.py::test_m1_child_context_preserves_trace_id_and_rotates_span PASSED [ 37%]
+../tests/test_outputs.py::test_m1_resolve_incoming_and_tracestate PASSED [ 41%]
+../tests/test_outputs.py::test_m2_mask_all_pii_types PASSED              [ 44%]
+../tests/test_outputs.py::test_m2_redact_preserves_trace_ids_and_amounts PASSED [ 48%]
+../tests/test_outputs.py::test_m2_structured_logger_emits_correlated_redacted_json PASSED [ 51%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[trace_id] PASSED [ 55%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[span_id] PASSED [ 58%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[order_id] PASSED [ 62%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[tx_id] PASSED [ 65%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[user_id] PASSED [ 68%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[account_id] PASSED [ 72%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[email] PASSED [ 75%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[phone] PASSED [ 79%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[unknown_label] PASSED [ 82%]
+../tests/test_outputs.py::test_m3_prometheus_escaping_and_histogram_tail PASSED [ 86%]
+../tests/test_outputs.py::test_m4_audit_chain_valid_and_detects_tampering PASSED [ 89%]
+../tests/test_outputs.py::test_m2_mixed_masked_and_unmasked_pii PASSED   [ 93%]
+../tests/test_outputs.py::test_m4_audit_chain_tail_truncation_detection PASSED [ 96%]
 ../tests/test_outputs.py::test_m5_full_4_service_cluster_e2e PASSED      [100%]
 
 =============================== warnings summary ===============================
 ../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475
-  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/tests/pytest-cache-files-l6xxyqwg'
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/tests/pytest-cache-files-_3fy2n54'
     config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
 
 ../usr/local/lib/python3.12/site-packages/_pytest/stepwise.py:51
-  /usr/local/lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/tests/pytest-cache-files-cen9khro'
+  /usr/local/lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/tests/pytest-cache-files-ylck4uiu'
     session.config.cache.set(STEPWISE_CACHE_DIR, [])
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 27 passed, 2 warnings in 1.51s ========================
+======================== 29 passed, 2 warnings in 1.39s ========================
 REWARD=1

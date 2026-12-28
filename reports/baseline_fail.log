@@ -2,34 +2,36 @@
 platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.12
 cachedir: .pytest_cache
 rootdir: /tests
-collecting ... collected 27 items
+collecting ... collected 29 items
 
 ../tests/test_outputs.py::test_m1_parse_valid_traceparent PASSED         [  3%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[] PASSED    [  7%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[ff-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01] FAILED [ 11%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[01-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01] FAILED [ 14%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-00000000000000000000000000000000-00f067aa0ba902b7-01] FAILED [ 18%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4bf92f3577b34da6a3ce929d0e0e4736-0000000000000000-01] FAILED [ 22%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4BF92F3577B34DA6A3CE929D0E0E4736-00f067aa0ba902b7-01] FAILED [ 25%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-short-00f067aa0ba902b7-01] FAILED [ 29%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-zz] FAILED [ 33%]
-../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7] PASSED [ 37%]
-../tests/test_outputs.py::test_m1_child_context_preserves_trace_id_and_rotates_span FAILED [ 40%]
-../tests/test_outputs.py::test_m1_resolve_incoming_and_tracestate FAILED [ 44%]
-../tests/test_outputs.py::test_m2_mask_all_pii_types FAILED              [ 48%]
-../tests/test_outputs.py::test_m2_redact_preserves_trace_ids_and_amounts FAILED [ 51%]
-../tests/test_outputs.py::test_m2_structured_logger_emits_correlated_redacted_json FAILED [ 55%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[trace_id] FAILED [ 59%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[span_id] FAILED [ 62%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[order_id] FAILED [ 66%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[tx_id] FAILED [ 70%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[user_id] FAILED [ 74%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[account_id] FAILED [ 77%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[email] FAILED [ 81%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[phone] FAILED [ 85%]
-../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[unknown_label] FAILED [ 88%]
-../tests/test_outputs.py::test_m3_prometheus_escaping_and_histogram_tail FAILED [ 92%]
-../tests/test_outputs.py::test_m4_audit_chain_valid_and_detects_tampering FAILED [ 96%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[] PASSED    [  6%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[ff-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01] FAILED [ 10%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[01-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01] FAILED [ 13%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-00000000000000000000000000000000-00f067aa0ba902b7-01] FAILED [ 17%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4bf92f3577b34da6a3ce929d0e0e4736-0000000000000000-01] FAILED [ 20%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4BF92F3577B34DA6A3CE929D0E0E4736-00f067aa0ba902b7-01] FAILED [ 24%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-short-00f067aa0ba902b7-01] FAILED [ 27%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-zz] FAILED [ 31%]
+../tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7] PASSED [ 34%]
+../tests/test_outputs.py::test_m1_child_context_preserves_trace_id_and_rotates_span FAILED [ 37%]
+../tests/test_outputs.py::test_m1_resolve_incoming_and_tracestate FAILED [ 41%]
+../tests/test_outputs.py::test_m2_mask_all_pii_types FAILED              [ 44%]
+../tests/test_outputs.py::test_m2_redact_preserves_trace_ids_and_amounts FAILED [ 48%]
+../tests/test_outputs.py::test_m2_structured_logger_emits_correlated_redacted_json FAILED [ 51%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[trace_id] FAILED [ 55%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[span_id] FAILED [ 58%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[order_id] FAILED [ 62%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[tx_id] FAILED [ 65%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[user_id] FAILED [ 68%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[account_id] FAILED [ 72%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[email] FAILED [ 75%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[phone] FAILED [ 79%]
+../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[unknown_label] FAILED [ 82%]
+../tests/test_outputs.py::test_m3_prometheus_escaping_and_histogram_tail FAILED [ 86%]
+../tests/test_outputs.py::test_m4_audit_chain_valid_and_detects_tampering FAILED [ 89%]
+../tests/test_outputs.py::test_m2_mixed_masked_and_unmasked_pii FAILED   [ 93%]
+../tests/test_outputs.py::test_m4_audit_chain_tail_truncation_detection FAILED [ 96%]
 ../tests/test_outputs.py::test_m5_full_4_service_cluster_e2e FAILED      [100%]
 
 =================================== FAILURES ===================================
@@ -207,10 +209,10 @@ __________ test_m1_child_context_preserves_trace_id_and_rotates_span ___________
         parent = parse_traceparent("00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01")
         child = create_child_context(parent)
 >       assert child.trace_id == parent.trace_id
-E       AssertionError: assert '71933fa1b976...b3fa5438d77a1' == '4bf92f3577b3...e929d0e0e4736'
+E       AssertionError: assert '24d9fa224b17...4eec7d8a3c678' == '4bf92f3577b3...e929d0e0e4736'
 E         
 E         - 4bf92f3577b34da6a3ce929d0e0e4736
-E         + 71933fa1b97692b4e08b3fa5438d77a1
+E         + 24d9fa224b171bcb8d04eec7d8a3c678
 
 /tests/test_outputs.py:55: AssertionError
 ___________________ test_m1_resolve_incoming_and_tracestate ____________________
@@ -221,10 +223,10 @@ ___________________ test_m1_resolve_incoming_and_tracestate ____________________
             "Tracestate": "fin=acct,vendor=ok",
         })
 >       assert ctx.trace_id == "11111111111111111111111111111111"
-E       AssertionError: assert '6aa82e46941d...35e515e197689' == '111111111111...1111111111111'
+E       AssertionError: assert '1fb4ee3592d6...f2824271ab600' == '111111111111...1111111111111'
 E         
 E         - 11111111111111111111111111111111
-E         + 6aa82e46941d202785d35e515e197689
+E         + 1fb4ee3592d6c6e9ed7f2824271ab600
 
 /tests/test_outputs.py:66: AssertionError
 __________________________ test_m2_mask_all_pii_types __________________________
@@ -455,6 +457,41 @@ _______________ test_m4_audit_chain_valid_and_detects_tampering ________________
 E       assert True is False
 
 /tests/test_outputs.py:201: AssertionError
+____________________ test_m2_mixed_masked_and_unmasked_pii _____________________
+
+    def test_m2_mixed_masked_and_unmasked_pii():
+        mixed = (
+            "safe=a***@example.com leak=bob.real@corp.io "
+            "old_iban=DE89****3000 new_iban=FR7630006000011234567890189 "
+            "old_phone=138****0000 new_phone=+86 139-8765-4321 "
+            "old_card=[CARD_****1111] new_card=4242-4242-4242-4242 "
+            "id=11010119900307123x"
+        )
+        # Must detect unmasked PII even when already-masked tokens appear earlier in the same string
+>       assert contains_unmasked_pii("safe=a***@example.com leak=bob.real@corp.io") is True
+E       AssertionError: assert False is True
+E        +  where False = contains_unmasked_pii('safe=a***@example.com leak=bob.real@corp.io')
+
+/tests/test_outputs.py:226: AssertionError
+________________ test_m4_audit_chain_tail_truncation_detection _________________
+
+    def test_m4_audit_chain_tail_truncation_detection():
+        chain = []
+        append_audit_entry(chain, _make_entry_payload("TX-1", 1000, "a" * 32))
+        append_audit_entry(chain, _make_entry_payload("TX-2", 2000, "b" * 32))
+        append_audit_entry(chain, _make_entry_payload("TX-3", 3000, "c" * 32))
+        head_hash = chain[-1]["entry_hash"]
+    
+        # Valid with matching independent anchor
+        assert verify_chain(chain, expected_count=3, expected_head_hash=head_hash)["valid"] is True
+    
+        # Tail deletion caught by expected_count
+        truncated = [dict(e) for e in chain[:-1]]
+        res_cnt = verify_chain(truncated, expected_count=3)
+>       assert res_cnt["valid"] is False
+E       assert True is False
+
+/tests/test_outputs.py:269: AssertionError
 ______________________ test_m5_full_4_service_cluster_e2e ______________________
 
     def test_m5_full_4_service_cluster_e2e():
@@ -475,23 +512,23 @@ ______________________ test_m5_full_4_service_cluster_e2e ______________________
                 assert code == 201
                 expected_tid = parse_traceparent(tx_tp).trace_id
 >               assert body["trace_id"] == expected_tid
-E               AssertionError: assert '19a66dfbc8c6...a7cdafb079e62' == 'abbbbbbbbbbb...bbbbbbbbbbbbb'
+E               AssertionError: assert '7f529b70c9b1...d2970b445616e' == 'abbbbbbbbbbb...bbbbbbbbbbbbb'
 E                 
 E                 - abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-E                 + 19a66dfbc8c6e66a872a7cdafb079e62
+E                 + 7f529b70c9b1d027a86d2970b445616e
 
-/tests/test_outputs.py:236: AssertionError
+/tests/test_outputs.py:311: AssertionError
 =============================== warnings summary ===============================
 ../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475
-  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/tests/pytest-cache-files-uyen5wrz'
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/tests/pytest-cache-files-5h4qhux7'
     config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
 
 ../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:429
-  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:429: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/tests/pytest-cache-files-qskce67w'
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:429: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/tests/pytest-cache-files-rt56kpc4'
     config.cache.set("cache/lastfailed", self.lastfailed)
 
 ../usr/local/lib/python3.12/site-packages/_pytest/stepwise.py:51
-  /usr/local/lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/tests/pytest-cache-files-12n1mfgo'
+  /usr/local/lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/tests/pytest-cache-files-ydvh6p81'
     session.config.cache.set(STEPWISE_CACHE_DIR, [])
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
@@ -519,6 +556,8 @@ FAILED ../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[ph
 FAILED ../tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[unknown_label]
 FAILED ../tests/test_outputs.py::test_m3_prometheus_escaping_and_histogram_tail
 FAILED ../tests/test_outputs.py::test_m4_audit_chain_valid_and_detects_tampering
+FAILED ../tests/test_outputs.py::test_m2_mixed_masked_and_unmasked_pii - Asse...
+FAILED ../tests/test_outputs.py::test_m4_audit_chain_tail_truncation_detection
 FAILED ../tests/test_outputs.py::test_m5_full_4_service_cluster_e2e - Asserti...
-=================== 24 failed, 3 passed, 3 warnings in 2.55s ===================
+=================== 26 failed, 3 passed, 3 warnings in 2.64s ===================
 REWARD=0

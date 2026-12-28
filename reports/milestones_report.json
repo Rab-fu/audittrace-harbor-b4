@@ -6,51 +6,51 @@
       "milestone": "M1",
       "title": "W3C traceparent/tracestate & propagation",
       "checkpoint_file": "milestones/checkpoints/test_m1_trace_propagation.py",
-      "started_at": "2026-12-28T12:24:36.544415+00:00",
-      "elapsed_ms": 888,
+      "started_at": "2026-12-28T13:13:05.275836+00:00",
+      "elapsed_ms": 876,
       "passed": true,
       "exit_code": 0,
-      "stdout_tail": "lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /milestones/checkpoints/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/milestones/checkpoints/pytest-cache-files-yrx59jtt'\n    session.config.cache.set(STEPWISE_CACHE_DIR, [])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 2 warnings in 0.03s"
+      "stdout_tail": "lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /milestones/checkpoints/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/milestones/checkpoints/pytest-cache-files-zq24jwcm'\n    session.config.cache.set(STEPWISE_CACHE_DIR, [])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 2 warnings in 0.02s"
     },
     {
       "milestone": "M2",
       "title": "PII redaction & correlated JSON logging",
       "checkpoint_file": "milestones/checkpoints/test_m2_pii_structured_logging.py",
-      "started_at": "2026-12-28T12:24:37.433306+00:00",
-      "elapsed_ms": 859,
+      "started_at": "2026-12-28T13:13:06.152123+00:00",
+      "elapsed_ms": 968,
       "passed": true,
       "exit_code": 0,
-      "stdout_tail": "lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /milestones/checkpoints/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/milestones/checkpoints/pytest-cache-files-4w29oi3s'\n    session.config.cache.set(STEPWISE_CACHE_DIR, [])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 2 warnings in 0.01s"
+      "stdout_tail": "lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /milestones/checkpoints/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/milestones/checkpoints/pytest-cache-files-6hl4bm42'\n    session.config.cache.set(STEPWISE_CACHE_DIR, [])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 2 warnings in 0.01s"
     },
     {
       "milestone": "M3",
       "title": "Bounded-label Prometheus metrics & histogram tail",
       "checkpoint_file": "milestones/checkpoints/test_m3_bounded_prometheus_metrics.py",
-      "started_at": "2026-12-28T12:24:38.292582+00:00",
-      "elapsed_ms": 895,
+      "started_at": "2026-12-28T13:13:07.120739+00:00",
+      "elapsed_ms": 981,
       "passed": true,
       "exit_code": 0,
-      "stdout_tail": "lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /milestones/checkpoints/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/milestones/checkpoints/pytest-cache-files-a5qbxxie'\n    session.config.cache.set(STEPWISE_CACHE_DIR, [])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 2 warnings in 0.01s"
+      "stdout_tail": "lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /milestones/checkpoints/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/milestones/checkpoints/pytest-cache-files-md3coxsc'\n    session.config.cache.set(STEPWISE_CACHE_DIR, [])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 2 warnings in 0.01s"
     },
     {
       "milestone": "M4",
       "title": "Double-entry ledger, idempotency & audit hash chain",
       "checkpoint_file": "milestones/checkpoints/test_m4_audit_hash_chain.py",
-      "started_at": "2026-12-28T12:24:39.188121+00:00",
-      "elapsed_ms": 986,
+      "started_at": "2026-12-28T13:13:08.102146+00:00",
+      "elapsed_ms": 978,
       "passed": true,
       "exit_code": 0,
-      "stdout_tail": "lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /milestones/checkpoints/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/milestones/checkpoints/pytest-cache-files-q1pogkwg'\n    session.config.cache.set(STEPWISE_CACHE_DIR, [])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 2 warnings in 0.11s"
+      "stdout_tail": "lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /milestones/checkpoints/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/milestones/checkpoints/pytest-cache-files-f9vy1d2m'\n    session.config.cache.set(STEPWISE_CACHE_DIR, [])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 2 warnings in 0.13s"
     },
     {
       "milestone": "M5",
       "title": "5-class reconciliation & multi-window SLO burn alerts",
       "checkpoint_file": "milestones/checkpoints/test_m5_reconcile_and_slo_alerts.py",
-      "started_at": "2026-12-28T12:24:40.174403+00:00",
-      "elapsed_ms": 2619,
+      "started_at": "2026-12-28T13:13:09.081066+00:00",
+      "elapsed_ms": 2701,
       "passed": true,
       "exit_code": 0,
-      "stdout_tail": "lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /milestones/checkpoints/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/milestones/checkpoints/pytest-cache-files-jjfv006d'\n    session.config.cache.set(STEPWISE_CACHE_DIR, [])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 2 warnings in 1.73s"
+      "stdout_tail": "lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /milestones/checkpoints/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/milestones/checkpoints/pytest-cache-files-fsj559xb'\n    session.config.cache.set(STEPWISE_CACHE_DIR, [])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 2 warnings in 1.69s"
     }
   ]
 }

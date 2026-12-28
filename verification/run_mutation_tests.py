@@ -83,6 +83,22 @@ MUTANTS = [
         "target": "if br_5m > FAST_BURN_THRESHOLD and br_1h > FAST_BURN_THRESHOLD:",
         "replacement": "if br_5m > FAST_BURN_THRESHOLD or br_1h > FAST_BURN_THRESHOLD:",
     },
+    {
+        "id": "MUT-09",
+        "milestone": "M4",
+        "file": "audittrace/common/audit_chain.py",
+        "description": "Disable tail-truncation expected_count and expected_head_hash checks",
+        "target": "if expected_count is not None:",
+        "replacement": "if False:",
+    },
+    {
+        "id": "MUT-10",
+        "milestone": "M2",
+        "file": "audittrace/common/pii.py",
+        "description": "Re-introduce mixed-email bypass (skip email check if '***@' appears anywhere in string)",
+        "target": "if _EMAIL_RE.search(obj):",
+        "replacement": 'if _EMAIL_RE.search(obj) and "***@" not in obj:',
+    },
 ]
 
 

@@ -4,7 +4,7 @@ Gaps present in baseline:
 - Does not chain prev_hash deterministically into canonical SHA-256 entry_hash.
 - verify_chain always returns valid=True without verifying hashes, sequence, or deletions.
 """
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 from audittrace.config import GENESIS_PREV_HASH
 
 
@@ -24,8 +24,12 @@ def append_audit_entry(entries: List[Dict[str, Any]], payload: Dict[str, Any]) -
     return entry
 
 
-def verify_chain(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
-    # BASELINE BUG: blind pass
+def verify_chain(
+    entries: List[Dict[str, Any]],
+    expected_count: Optional[int] = None,
+    expected_head_hash: Optional[str] = None,
+) -> Dict[str, Any]:
+    # BASELINE BUG: blind pass (ignores tampering, deletions, and tail truncation)
     return {
         "valid": True,
         "checked": len(entries),

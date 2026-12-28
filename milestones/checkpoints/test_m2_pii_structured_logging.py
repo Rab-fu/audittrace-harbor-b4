@@ -17,3 +17,6 @@ def test_cp_m2_pii_masking_and_json_logger():
     line = StructuredLogger("gateway").log("INFO", "ev", "mail bob@a.io", trace_id="a" * 32, span_id="b" * 16)
     doc = json.loads(line)
     assert doc["trace_id"] == "a" * 32 and "bob@a.io" not in doc["message"]
+    mixed = "a***@ok.com bob@leak.io DE89****3000 FR7630006000011234567890189 +86 139-8765-4321"
+    assert contains_unmasked_pii(mixed) is True
+    assert contains_unmasked_pii(mask_text(mixed)) is False

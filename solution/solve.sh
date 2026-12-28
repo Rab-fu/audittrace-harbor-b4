@@ -143,7 +143,7 @@ import re
 _EMAIL_RE = re.compile(r"\b([A-Za-z0-9._%+\-])[A-Za-z0-9._%+\-]*@([A-Za-z0-9.\-]+\.[A-Za-z]{2,})\b")
 _CN_ID_RE = re.compile(r"(?<!\d)([1-9]\d{2})\d{11}(\d{3}[\dXx])(?!\d)")
 _IBAN_RE = re.compile(r"\b([A-Z]{2}\d{2})[A-Z0-9]{8,26}([A-Z0-9]{4})\b")
-_CN_PHONE_RE = re.compile(r"(?<!\d)(1[3-9]\d)\d{4}(\d{4})(?!\d)")
+_CN_PHONE_RE = re.compile(r"(?<!\d)(?:\+?86[\s\-]?)?(1[3-9]\d)[\s\-]?\d{4}[\s\-]?(\d{4})(?!\d)")
 _CARD_RE = re.compile(r"(?<!\d)(?:\d[ \-]?){12,18}\d(?!\d)")
 
 _SAFE_KEYS = {
@@ -201,8 +201,8 @@ def mask_text(text: str) -> str:
     s = _EMAIL_RE.sub(r"\1***@\2", text)
     s = _CN_ID_RE.sub(r"\1***********\2", s)
     s = _IBAN_RE.sub(r"\1****\2", s)
-    s = _CARD_RE.sub(_mask_card_match, s)
     s = _CN_PHONE_RE.sub(r"\1****\2", s)
+    s = _CARD_RE.sub(_mask_card_match, s)
     return s
 
 
@@ -240,7 +240,8 @@ def redact_value(val: Any, key_name: str = "") -> Any:
 
 def contains_unmasked_pii(obj: Any) -> bool:
     if isinstance(obj, str):
-        if _EMAIL_RE.search(obj) and "***@" not in obj:
+        # Evaluate each match individually so already-masked tokens cannot hide adjacent unmasked PII
+        if _EMAIL_RE.search(obj):
             return True
         if _CN_ID_RE.search(obj):
             return True
@@ -250,7 +251,7 @@ def contains_unmasked_pii(obj: Any) -> bool:
             digits = re.sub(r"\D", "", m.group(0))
             if 13 <= len(digits) <= 19:
                 return True
-        if _IBAN_RE.search(obj) and "****" not in obj:
+        if _IBAN_RE.search(obj):
             return True
         return False
     if isinstance(obj, dict):
@@ -430,7 +431,7 @@ EOF
 
 cat > "${APP_DIR}/audittrace/common/audit_chain.py" <<'EOF'
 """Tamper-evident SHA-256 audit hash chain for double-entry ledger records."""
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 import hashlib
 import json
 
@@ -465,7 +466,11 @@ def append_audit_entry(entries: List[Dict[str, Any]], payload: Dict[str, Any]) -
     return entry
 
 
-def verify_chain(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
+def verify_chain(
+    entries: List[Dict[str, Any]],
+    expected_count: Optional[int] = None,
+    expected_head_hash: Optional[str] = None,
+) -> Dict[str, Any]:
     expected_prev = GENESIS_PREV_HASH
     for idx, entry in enumerate(entries):
         seq = entry.get("seq")
@@ -496,6 +501,35 @@ def verify_chain(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
             }
         expected_prev = recomputed
 
+    if expected_count is not None:
+        if len(entries) < expected_count:
+            return {
+                "valid": False,
+                "checked": len(entries),
+                "broken_seq": len(entries),
+                "broken_trace_id": None,
+                "reason": f"tail truncated: expected {expected_count} entries, got {len(entries)}",
+            }
+        if len(entries) > expected_count:
+            return {
+                "valid": False,
+                "checked": len(entries),
+                "broken_seq": expected_count,
+                "broken_trace_id": entries[expected_count].get("trace_id"),
+                "reason": f"unexpected trailing entries: expected {expected_count}, got {len(entries)}",
+            }
+
+    if expected_head_hash is not None:
+        actual_head = entries[-1].get("entry_hash") if entries else GENESIS_PREV_HASH
+        if actual_head != expected_head_hash:
+            return {
+                "valid": False,
+                "checked": len(entries),
+                "broken_seq": len(entries) - 1 if entries else 0,
+                "broken_trace_id": entries[-1].get("trace_id") if entries else None,
+                "reason": "head_hash mismatch (tail truncated or replaced)",
+            }
+
     return {
         "valid": True,
         "checked": len(entries),
@@ -518,12 +552,15 @@ from audittrace.common.audit_chain import append_audit_entry, verify_chain
 from audittrace.common.logging_utils import StructuredLogger
 from audittrace.common.metrics import MetricRegistry
 from audittrace.common.trace import format_traceparent, resolve_incoming_trace
+from audittrace.config import GENESIS_PREV_HASH
 
 
 class LedgerApp:
     def __init__(self) -> None:
         self.lock = Lock()
         self.entries: List[Dict[str, Any]] = []
+        self._committed_count: int = 0
+        self._committed_head_hash: str = GENESIS_PREV_HASH
         self.idempotency_map: Dict[str, Dict[str, Any]] = {}
         self.logger = StructuredLogger("ledger")
         self.metrics = MetricRegistry()
@@ -600,6 +637,8 @@ class LedgerApp:
                 },
             )
             self.idempotency_map[idem_key] = entry
+            self._committed_count = len(self.entries)
+            self._committed_head_hash = entry["entry_hash"]
 
         self.logger.log(
             "INFO",
@@ -627,7 +666,11 @@ class LedgerApp:
     def verify(self, headers: Dict[str, str]) -> Tuple[int, Dict[str, Any], Dict[str, str]]:
         ctx = resolve_incoming_trace(headers)
         with self.lock:
-            result = verify_chain(self.entries)
+            result = verify_chain(
+                self.entries,
+                expected_count=self._committed_count,
+                expected_head_hash=self._committed_head_hash,
+            )
         return 200, result, {"traceparent": format_traceparent(ctx)}
 
     def get_entries(self) -> List[Dict[str, Any]]:

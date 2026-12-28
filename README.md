@@ -30,14 +30,18 @@ python3 verification/run_dry_run_trace.py
 python3 verification/run_anti_cheat_audit.py
 ```
 
-## 验证摘要（详见 `reports/`）
-- **空提交基线**（离线 Docker `--network none`）：`24 failed, 3 passed` → **`REWARD=0`**（`reports/baseline_fail.log`）
-- **参考解 `solve.sh`**（离线 Docker `--network none`）：`27 passed` → **`REWARD=1`**（`reports/reference_pass.log`）
+## 验证摘要（v1.0.1，详见 `reports/`）
+- **空提交基线**（离线 Docker `--network none`）：`26 failed, 3 passed` → **`REWARD=0`**（`reports/baseline_fail.log`）
+- **参考解 `solve.sh`**（离线 Docker `--network none`）：`29 passed` → **`REWARD=1`**（`reports/reference_pass.log`）
 - **基线冒烟测试**：`1 passed`
 - **M1–M5 独立检查点**：**5/5 PASS**（`reports/milestones_report.json`）
-- **8 组变异测试**：**8/8 KILLED (100.0%)**（`reports/mutation_report.log`）
-- **试做轨迹**：`baseline reward=0 (24 fail) → M1 (15 fail) → M2 (12 fail) → M3 (2 fail) → M4 (1 fail) → M5 (27 pass, reward=1)`（`reports/dry_run_trace.jsonl`）
+- **10 组变异测试**：**10/10 KILLED (100.0%)**（含 `MUT-09` 尾部删除检测与 `MUT-10` 混合邮箱绕过；见 `reports/mutation_report.log`）
+- **试做轨迹**：`baseline reward=0 (26 fail) → M1 (17 fail) → M2 (13 fail) → M3 (3 fail) → M4 (1 fail) → M5 (29 pass, reward=1)`（`reports/dry_run_trace.jsonl`）
 - **反作弊审计**：**7/7 PASS**（`reports/anti_cheat_audit.log`）
+
+## v1.0.1 修补说明
+1. **哈希链尾部删除检测**：`verify_chain()` 新增 `expected_count` 与 `expected_head_hash` 校验，`LedgerApp` 维护独立单调锚点 `_committed_count` / `_committed_head_hash` 并在 `/v1/ledger/verify` 自动传入，实机 `entries.pop()` 立即返回 `valid: false`（`tail truncated`）。
+2. **混合 PII 脱敏**：修复 `contains_unmasked_pii()` 在同一字符串同时出现已脱敏占位符（`a***@ok.com` / `DE89****3000`）与未脱敏敏感值时的整串漏报问题；调整 `mask_text()` 正则顺序使 `+86` 13 位手机号优先于银行卡号脱敏。
 
 ## 许可证
 - 代码与脚本：**MIT License**

@@ -21,3 +21,8 @@ def test_cp_m4_audit_chain_and_double_entry():
     c1, _, _ = app.post_entry(good, {})
     c2, b2, _ = app.post_entry(good, {})
     assert c1 == 201 and c2 == 200 and b2["duplicate"] is True
+    assert app.verify({})[1]["valid"] is True
+    # Tail deletion must be detected by committed anchor
+    app.entries.pop()
+    v_trunc = app.verify({})[1]
+    assert v_trunc["valid"] is False and "tail truncated" in v_trunc["reason"]

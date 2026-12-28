@@ -12,8 +12,8 @@
 #3 DONE 0.0s
 
 #4 [1/8] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
-#4 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.1s done
-#4 DONE 0.1s
+#4 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+#4 DONE 0.0s
 
 #5 [internal] load build context
 #5 transferring context: 1.02kB done
@@ -22,19 +22,19 @@
 #6 [3/8] COPY requirements.txt /tmp/requirements.txt
 #6 CACHED
 
-#7 [7/8] COPY tests_smoke /app/tests_smoke
+#7 [4/8] RUN pip install --no-cache-dir -r /tmp/requirements.txt && rm -f /tmp/requirements.txt
 #7 CACHED
 
-#8 [2/8] WORKDIR /app
+#8 [5/8] COPY audittrace /app/audittrace
 #8 CACHED
 
-#9 [4/8] RUN pip install --no-cache-dir -r /tmp/requirements.txt && rm -f /tmp/requirements.txt
+#9 [6/8] COPY data /app/data
 #9 CACHED
 
-#10 [5/8] COPY audittrace /app/audittrace
+#10 [2/8] WORKDIR /app
 #10 CACHED
 
-#11 [6/8] COPY data /app/data
+#11 [7/8] COPY tests_smoke /app/tests_smoke
 #11 CACHED
 
 #12 [8/8] RUN mkdir -p /logs/verifier
@@ -42,11 +42,11 @@
 
 #13 exporting to image
 #13 exporting layers done
-#13 exporting manifest sha256:f12863a211832763e2ceac67928ce937a3ef36f19397bda95012e65c89d13a02 done
-#13 exporting config sha256:4fe1edce1fb064f7b0368654e8408bcdb4d1c7c416588397689fbba34ff72f64 done
-#13 exporting attestation manifest sha256:2dd3a496ed4038fc34f294c2a541e3e48a12a23366e6b07b34cfb532cfebb4d6 0.0s done
-#13 exporting manifest list sha256:bd361f5e8f2348c53b7cc0142aeb215892e3f5843dcdf5fe9129c8e9b128a683
-#13 exporting manifest list sha256:bd361f5e8f2348c53b7cc0142aeb215892e3f5843dcdf5fe9129c8e9b128a683 0.0s done
+#13 exporting manifest sha256:901af5896412942e61e0623cecc4d8c4f468608e494cb235ccc1a44a29700bf7 done
+#13 exporting config sha256:497ad97a5a8b89858f051b8ab1ee61f91ad020f1a021820b09bbd3b365cff147 done
+#13 exporting attestation manifest sha256:5162bcfff55bcd22342a91d82472665f482af00c763ce3b8ee7f5e9f97524862 0.0s done
+#13 exporting manifest list sha256:62eb3c7a3989373fafb1461535edc19978ee107f76fc8e2cf99cdb315cd8c432 0.0s done
+#13 naming to docker.io/library/audittrace-harbor-b4:1.0.0
 #13 naming to docker.io/library/audittrace-harbor-b4:1.0.0 done
 #13 unpacking to docker.io/library/audittrace-harbor-b4:1.0.0 0.0s done
 #13 DONE 0.2s

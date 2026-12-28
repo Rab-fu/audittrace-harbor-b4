@@ -214,6 +214,81 @@ def test_m4_audit_chain_valid_and_detects_tampering():
     assert bad_order["valid"] is False
 
 
+def test_m2_mixed_masked_and_unmasked_pii():
+    mixed = (
+        "safe=a***@example.com leak=bob.real@corp.io "
+        "old_iban=DE89****3000 new_iban=FR7630006000011234567890189 "
+        "old_phone=138****0000 new_phone=+86 139-8765-4321 "
+        "old_card=[CARD_****1111] new_card=4242-4242-4242-4242 "
+        "id=11010119900307123x"
+    )
+    # Must detect unmasked PII even when already-masked tokens appear earlier in the same string
+    assert contains_unmasked_pii("safe=a***@example.com leak=bob.real@corp.io") is True
+    assert contains_unmasked_pii("old_iban=DE89****3000 new_iban=FR7630006000011234567890189") is True
+    assert contains_unmasked_pii(mixed) is True
+    assert contains_unmasked_pii("safe=a***@example.com old_iban=DE89****3000") is False
+
+    masked = mask_text(mixed)
+    assert "bob.real@corp.io" not in masked
+    assert "b***@corp.io" in masked
+    assert "FR7630006000011234567890189" not in masked
+    assert "FR76****0189" in masked
+    assert "139-8765-4321" not in masked
+    assert "139****4321" in masked
+    assert "4242-4242-4242-4242" not in masked
+    assert "[CARD_****4242]" in masked
+    assert "11010119900307123x" not in masked
+    assert "110***********123x" in masked
+    assert contains_unmasked_pii(masked) is False
+
+    # Mixed sensitive key containing already-masked + unmasked email
+    red = redact_value({
+        "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+        "payer_email": "a***@ok.com, carol@leak.test",
+        "notes": ["DE89****3000", "DE89370400440532013000"],
+    })
+    assert "carol@leak.test" not in red["payer_email"]
+    assert "c***@leak.test" in red["payer_email"]
+    assert "DE89370400440532013000" not in red["notes"][1]
+    assert contains_unmasked_pii(red) is False
+
+
+def test_m4_audit_chain_tail_truncation_detection():
+    chain = []
+    append_audit_entry(chain, _make_entry_payload("TX-1", 1000, "a" * 32))
+    append_audit_entry(chain, _make_entry_payload("TX-2", 2000, "b" * 32))
+    append_audit_entry(chain, _make_entry_payload("TX-3", 3000, "c" * 32))
+    head_hash = chain[-1]["entry_hash"]
+
+    # Valid with matching independent anchor
+    assert verify_chain(chain, expected_count=3, expected_head_hash=head_hash)["valid"] is True
+
+    # Tail deletion caught by expected_count
+    truncated = [dict(e) for e in chain[:-1]]
+    res_cnt = verify_chain(truncated, expected_count=3)
+    assert res_cnt["valid"] is False
+    assert res_cnt["broken_seq"] == 2
+    assert "tail truncated" in res_cnt["reason"]
+
+    # Tail deletion caught by expected_head_hash alone
+    res_head = verify_chain(truncated, expected_head_hash=head_hash)
+    assert res_head["valid"] is False
+    assert "head_hash mismatch" in res_head["reason"]
+
+    # Full chain wipe caught
+    res_empty = verify_chain([], expected_count=3, expected_head_hash=head_hash)
+    assert res_empty["valid"] is False
+    assert res_empty["broken_seq"] == 0
+
+    # Unexpected extra trailing entry caught
+    extended = [dict(e) for e in chain]
+    append_audit_entry(extended, _make_entry_payload("TX-EXTRA", 500, "d" * 32))
+    res_ext = verify_chain(extended, expected_count=3, expected_head_hash=head_hash)
+    assert res_ext["valid"] is False
+    assert res_ext["broken_seq"] == 3
+    assert res_ext["broken_trace_id"] == "d" * 32
+
+
 # ---------- M5 + Full 4-Service HTTP E2E ----------
 
 def test_m5_full_4_service_cluster_e2e():
@@ -334,3 +409,10 @@ def test_m5_full_4_service_cluster_e2e():
             {"error_rates": {"5m": 0.05, "1h": 0.001, "30m": 0.02, "6h": 0.001}},
         )
         assert len(a_single["emitted"]) == 0
+
+        # 9. Live HTTP tail-truncation check on ledger service
+        c["ledger_app"].entries.pop()
+        v_code, v_body, _ = http_json("GET", f"{c['ledger_url']}/v1/ledger/verify")
+        assert v_code == 200
+        assert v_body["valid"] is False
+        assert "tail truncated" in v_body["reason"]

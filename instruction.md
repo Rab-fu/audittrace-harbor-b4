@@ -23,12 +23,13 @@
 ### M2 · PII 脱敏与结构化 JSON 日志（`audittrace/common/pii.py` + `logging_utils.py`）
 1. 对任意文本与嵌套 dict/list 结构进行敏感字段脱敏：
    - Email（保留首字符与域名，如 `a***@example.com`）
-   - 中国大陆手机号（11 位 `1[3-9]\d{9}` → 保留前 3 后 4，如 `138****5678`）
+   - 中国大陆手机号（11 位 `1[3-9]\d{9}`，支持 `+86` 前缀与空格/连字符分隔 → 保留前 3 后 4，如 `138****5678`）
    - 中国大陆 18 位身份证号（含末位 `X`/`x` → 保留前 3 后 4，如 `110***********123X`）
    - 银行卡号（13–19 位数字，支持空格/连字符分隔 → `[CARD_****1234]` 或保留后 4 位掩码）
    - IBAN（如 `DE89370400440532013000` → 保留前 4 后 4 掩码）
    - 敏感键名（`password`, `secret`, `token`, `api_key`, `authorization`, `cvv`, `pin`, `id_card`, `bank_card`, `phone`, `email` 等）值强制脱敏。
-2. **关键耦合约束**：绝对不能误脱敏 `trace_id`、`span_id`、`parent_span_id`、`tx_id`、`batch_id` 或纯金额字段（`amount_cents`）。
+   - **混合 PII 约束**：同一字符串/数组/字典中同时混杂**已脱敏占位符**（如 `a***@ok.com`、`DE89****3000`、`138****0000`、`[CARD_****1111]`）与**未脱敏真实敏感值**时，必须逐项识别并全部脱敏，且 `contains_unmasked_pii()` 不得因前文出现 `***@` 或 `****` 而漏报。
+2. **关键耦合约束**：绝对不能误脱敏 `trace_id`、`span_id`（包括全数字 16 位 `span_id`）、`parent_span_id`、`tx_id`、`batch_id` 或纯金额字段（`amount_cents`）。
 3. `StructuredLogger` 输出单行合法 JSON，包含 `timestamp`（ISO-8601 UTC）、`level`、`service`、`event`、`trace_id`、`span_id`、`message` 与脱敏后的 `fields`。
 
 ### M3 · 有界标签 Prometheus 指标导出（`audittrace/common/metrics.py`）
@@ -43,10 +44,11 @@
 2. 每条成功入账记录追加到审计哈希链：
    - 创世节点 `prev_hash = "0" * 64`，`seq = 0`。
    - `entry_hash = sha256(canonical_json({prev_hash, seq, tx_id, trace_id, amount_cents, currency, postings, timestamp}))`（`sort_keys=True`, `separators=(",", ":")`）。
-3. `verify_chain(entries)` 必须能准确检测：
+   - `LedgerApp` 需独立维护单调锚点 `_committed_count` 与 `_committed_head_hash` 并在 `/v1/ledger/verify` 校验时传入。
+3. `verify_chain(entries, expected_count=None, expected_head_hash=None)` 必须能准确检测：
    - 任意历史记录字段篡改（金额、币种、`trace_id`、分录、时间戳）
-   - 任意节点删除、重复插入或乱序
-   - `prev_hash` 断裂或 `entry_hash` 伪造
+   - 任意节点删除（**含尾部删除 / 全链清空**）、重复插入、尾部异常追加或乱序
+   - `prev_hash` 断裂、`entry_hash` 伪造或 `head_hash` 不一致
    - 返回 `{"valid": bool, "checked": int, "broken_seq": int | None, "broken_trace_id": str | None, "reason": str | None}`。
 
 ### M5 · 对账差错追踪与多窗口 SLO 燃尽告警（`reconciler.py` + `alerter.py`）

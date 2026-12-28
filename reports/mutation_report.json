@@ -1,6 +1,6 @@
 {
-  "total": 8,
-  "killed": 8,
+  "total": 10,
+  "killed": 10,
   "kill_rate": 1.0,
   "mutants": [
     {
@@ -10,7 +10,7 @@
       "description": "Accept all-zero trace_id in parse_traceparent",
       "status": "KILLED",
       "exit_code": 1,
-      "elapsed_ms": 1899,
+      "elapsed_ms": 1845,
       "trigger": "FAILED tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-00000000000000000000000000000000-00f067aa0ba902b7-01]"
     },
     {
@@ -20,7 +20,7 @@
       "description": "Break child span trace_id propagation (rotate trace_id)",
       "status": "KILLED",
       "exit_code": 1,
-      "elapsed_ms": 2293,
+      "elapsed_ms": 2836,
       "trigger": "FAILED tests/test_outputs.py::test_m1_child_context_preserves_trace_id_and_rotates_span"
     },
     {
@@ -30,7 +30,7 @@
       "description": "Disable email masking in mask_text",
       "status": "KILLED",
       "exit_code": 1,
-      "elapsed_ms": 2283,
+      "elapsed_ms": 2371,
       "trigger": "FAILED tests/test_outputs.py::test_m2_mask_all_pii_types - AssertionError: as..."
     },
     {
@@ -40,7 +40,7 @@
       "description": "Accidentally redact all-digit 16-char span_id as card number (remove from _SAFE_KEYS)",
       "status": "KILLED",
       "exit_code": 1,
-      "elapsed_ms": 1845,
+      "elapsed_ms": 1939,
       "trigger": "FAILED tests/test_outputs.py::test_m2_redact_preserves_trace_ids_and_amounts"
     },
     {
@@ -50,7 +50,7 @@
       "description": "Bypass bounded label guard in sanitize_labels (return raw labels)",
       "status": "KILLED",
       "exit_code": 1,
-      "elapsed_ms": 1917,
+      "elapsed_ms": 1985,
       "trigger": "FAILED tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[trace_id]"
     },
     {
@@ -60,7 +60,7 @@
       "description": "Break hash chain linkage in append_audit_entry (always reuse genesis prev_hash)",
       "status": "KILLED",
       "exit_code": 1,
-      "elapsed_ms": 2760,
+      "elapsed_ms": 2804,
       "trigger": "FAILED tests/test_outputs.py::test_m4_audit_chain_valid_and_detects_tampering"
     },
     {
@@ -70,7 +70,7 @@
       "description": "Skip double-entry debit/credit balance check",
       "status": "KILLED",
       "exit_code": 1,
-      "elapsed_ms": 2261,
+      "elapsed_ms": 2747,
       "trigger": "FAILED tests/test_outputs.py::test_m5_full_4_service_cluster_e2e - assert 201..."
     },
     {
@@ -80,8 +80,28 @@
       "description": "Trigger fast_burn on single 5m window (OR instead of AND)",
       "status": "KILLED",
       "exit_code": 1,
-      "elapsed_ms": 1878,
+      "elapsed_ms": 1881,
       "trigger": "FAILED tests/test_outputs.py::test_m5_full_4_service_cluster_e2e - AssertionE..."
+    },
+    {
+      "id": "MUT-09",
+      "milestone": "M4",
+      "file": "audittrace/common/audit_chain.py",
+      "description": "Disable tail-truncation expected_count and expected_head_hash checks",
+      "status": "KILLED",
+      "exit_code": 1,
+      "elapsed_ms": 1888,
+      "trigger": "FAILED tests/test_outputs.py::test_m4_audit_chain_tail_truncation_detection"
+    },
+    {
+      "id": "MUT-10",
+      "milestone": "M2",
+      "file": "audittrace/common/pii.py",
+      "description": "Re-introduce mixed-email bypass (skip email check if '***@' appears anywhere in string)",
+      "status": "KILLED",
+      "exit_code": 1,
+      "elapsed_ms": 1918,
+      "trigger": "FAILED tests/test_outputs.py::test_m2_mixed_masked_and_unmasked_pii - Asserti..."
     }
   ]
 }
