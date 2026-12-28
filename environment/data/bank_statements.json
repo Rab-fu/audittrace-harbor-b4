@@ -1,0 +1,30 @@
+{
+  "batch_id": "BATCH-20261228-001",
+  "synthetic": true,
+  "entries": [
+    {
+      "tx_id": "TX-SYN-0001",
+      "amount_cents": 150000,
+      "currency": "CNY",
+      "bank_ref": "BNK-9001"
+    },
+    {
+      "tx_id": "TX-SYN-0002",
+      "amount_cents": 88000,
+      "currency": "USD",
+      "bank_ref": "BNK-9002"
+    },
+    {
+      "tx_id": "TX-SYN-0003",
+      "amount_cents": 42000,
+      "currency": "USD",
+      "bank_ref": "BNK-9003"
+    },
+    {
+      "tx_id": "TX-SYN-0099",
+      "amount_cents": 12000,
+      "currency": "CNY",
+      "bank_ref": "BNK-9099"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[PASS] no_symlinks: 0 symlinks found
+[PASS] no_live_secrets: 0 secret matches across repo
+[PASS] reward_file_integrity: test.sh initializes reward=0 and sets 1 only on exit code 0
+[PASS] solution_no_test_tampering: solve.sh modifies only ${APP_DIR}/audittrace
+[PASS] no_external_network_calls: 0 external URLs in runtime code
+[PASS] synthetic_fixtures_marked: Both fixture files explicitly marked synthetic=true
+[PASS] harbor_offline_config: task.toml sets network = false
+ANTI-CHEAT AUDIT: PASSED (7/7)

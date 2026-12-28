@@ -1,0 +1,39 @@
+{
+  "batch_id": "BATCH-20261228-001",
+  "synthetic": true,
+  "settlements": [
+    {
+      "tx_id": "TX-SYN-0001",
+      "idempotency_key": "idem-0001",
+      "amount_cents": 150000,
+      "currency": "CNY",
+      "payer_email": "alice.synthetic@example.invalid",
+      "payer_phone": "13800001111",
+      "bank_card": "622202000000001111",
+      "debit_account": "acct_clearing_cny",
+      "credit_account": "acct_merchant_a"
+    },
+    {
+      "tx_id": "TX-SYN-0002",
+      "idempotency_key": "idem-0002",
+      "amount_cents": 88500,
+      "currency": "USD",
+      "payer_email": "bob.synthetic@example.invalid",
+      "payer_phone": "13900002222",
+      "bank_card": "4242424242424242",
+      "debit_account": "acct_clearing_usd",
+      "credit_account": "acct_merchant_b"
+    },
+    {
+      "tx_id": "TX-SYN-0003",
+      "idempotency_key": "idem-0003",
+      "amount_cents": 42000,
+      "currency": "CNY",
+      "payer_email": "carol.synthetic@example.invalid",
+      "payer_phone": "13700003333",
+      "bank_card": "622202000000003333",
+      "debit_account": "acct_clearing_cny",
+      "credit_account": "acct_merchant_c"
+    }
+  ]
+}

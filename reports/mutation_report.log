@@ -1,0 +1,11 @@
+[SANITY PASS] Unmutated reference passed: ...........................                                              [100%]
+27 passed in 1.29s
+[KILLED] MUT-01 (M1) Accept all-zero trace_id in parse_traceparent (1899 ms) -> FAILED tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-00000000000000000000000000000000-00f067aa0ba902b7-01
+[KILLED] MUT-02 (M1) Break child span trace_id propagation (rotate trace_id) (2293 ms) -> FAILED tests/test_outputs.py::test_m1_child_context_preserves_trace_id_and_rotates_span
+[KILLED] MUT-03 (M2) Disable email masking in mask_text (2283 ms) -> FAILED tests/test_outputs.py::test_m2_mask_all_pii_types - AssertionError: as...
+[KILLED] MUT-04 (M2) Accidentally redact all-digit 16-char span_id as card number (remove from _SAFE_KEYS) (1845 ms) -> FAILED tests/test_outputs.py::test_m2_redact_preserves_trace_ids_and_amounts
+[KILLED] MUT-05 (M3) Bypass bounded label guard in sanitize_labels (return raw labels) (1917 ms) -> FAILED tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[trace_id]
+[KILLED] MUT-06 (M4) Break hash chain linkage in append_audit_entry (always reuse genesis prev_hash) (2760 ms) -> FAILED tests/test_outputs.py::test_m4_audit_chain_valid_and_detects_tampering
+[KILLED] MUT-07 (M4) Skip double-entry debit/credit balance check (2261 ms) -> FAILED tests/test_outputs.py::test_m5_full_4_service_cluster_e2e - assert 201...
+[KILLED] MUT-08 (M5) Trigger fast_burn on single 5m window (OR instead of AND) (1878 ms) -> FAILED tests/test_outputs.py::test_m5_full_4_service_cluster_e2e - AssertionE...
+MUTATION SUMMARY: 8/8 KILLED (100.0%)

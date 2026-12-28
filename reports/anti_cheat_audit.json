@@ -1,0 +1,40 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "no_symlinks",
+      "passed": true,
+      "detail": "0 symlinks found"
+    },
+    {
+      "check": "no_live_secrets",
+      "passed": true,
+      "detail": "0 secret matches across repo"
+    },
+    {
+      "check": "reward_file_integrity",
+      "passed": true,
+      "detail": "test.sh initializes reward=0 and sets 1 only on exit code 0"
+    },
+    {
+      "check": "solution_no_test_tampering",
+      "passed": true,
+      "detail": "solve.sh modifies only ${APP_DIR}/audittrace"
+    },
+    {
+      "check": "no_external_network_calls",
+      "passed": true,
+      "detail": "0 external URLs in runtime code"
+    },
+    {
+      "check": "synthetic_fixtures_marked",
+      "passed": true,
+      "detail": "Both fixture files explicitly marked synthetic=true"
+    },
+    {
+      "check": "harbor_offline_config",
+      "passed": true,
+      "detail": "task.toml sets network = false"
+    }
+  ]
+}

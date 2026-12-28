@@ -1,0 +1,19 @@
+flowchart TD
+    M0["Baseline Cluster (4 HTTP services boot, /health=200)"]
+    M1["M1: W3C traceparent/tracestate & child span propagation"]
+    M2["M2: PII redaction (preserve trace_id/span_id) + JSON logger"]
+    M3["M3: Bounded Prometheus Registry + escape + histogram +Inf"]
+    M4["M4: Double-entry ledger, idempotency & SHA-256 audit hash chain"]
+    M5["M5: 5-class reconciliation tracer + multi-window SLO burn-rate alerts"]
+    END["Harbor Verifier PASS (reward.txt = 1)"]
+
+    M0 --> M1
+    M1 --> M2
+    M1 --> M3
+    M2 --> M3
+    M1 --> M4
+    M3 --> M4
+    M2 --> M5
+    M3 --> M5
+    M4 --> M5
+    M5 --> END

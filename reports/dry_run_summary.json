@@ -1,0 +1,10 @@
+{
+  "steps": 6,
+  "baseline_reward": 0,
+  "final_reward": 1,
+  "all_milestones_passed": true,
+  "total_wall_ms": 18987,
+  "total_wait_ms": 18968,
+  "total_estimated_tokens_from_diff": 11031,
+  "token_measurement_note": "Estimated locally via chars/4 from real applied solution diffs (no external paid LLM API called)."
+}

@@ -1,0 +1,87 @@
+{
+  "total": 8,
+  "killed": 8,
+  "kill_rate": 1.0,
+  "mutants": [
+    {
+      "id": "MUT-01",
+      "milestone": "M1",
+      "file": "audittrace/common/trace.py",
+      "description": "Accept all-zero trace_id in parse_traceparent",
+      "status": "KILLED",
+      "exit_code": 1,
+      "elapsed_ms": 1899,
+      "trigger": "FAILED tests/test_outputs.py::test_m1_reject_invalid_traceparent[00-00000000000000000000000000000000-00f067aa0ba902b7-01]"
+    },
+    {
+      "id": "MUT-02",
+      "milestone": "M1",
+      "file": "audittrace/common/trace.py",
+      "description": "Break child span trace_id propagation (rotate trace_id)",
+      "status": "KILLED",
+      "exit_code": 1,
+      "elapsed_ms": 2293,
+      "trigger": "FAILED tests/test_outputs.py::test_m1_child_context_preserves_trace_id_and_rotates_span"
+    },
+    {
+      "id": "MUT-03",
+      "milestone": "M2",
+      "file": "audittrace/common/pii.py",
+      "description": "Disable email masking in mask_text",
+      "status": "KILLED",
+      "exit_code": 1,
+      "elapsed_ms": 2283,
+      "trigger": "FAILED tests/test_outputs.py::test_m2_mask_all_pii_types - AssertionError: as..."
+    },
+    {
+      "id": "MUT-04",
+      "milestone": "M2",
+      "file": "audittrace/common/pii.py",
+      "description": "Accidentally redact all-digit 16-char span_id as card number (remove from _SAFE_KEYS)",
+      "status": "KILLED",
+      "exit_code": 1,
+      "elapsed_ms": 1845,
+      "trigger": "FAILED tests/test_outputs.py::test_m2_redact_preserves_trace_ids_and_amounts"
+    },
+    {
+      "id": "MUT-05",
+      "milestone": "M3",
+      "file": "audittrace/common/metrics.py",
+      "description": "Bypass bounded label guard in sanitize_labels (return raw labels)",
+      "status": "KILLED",
+      "exit_code": 1,
+      "elapsed_ms": 1917,
+      "trigger": "FAILED tests/test_outputs.py::test_m3_rejects_unbounded_and_unknown_labels[trace_id]"
+    },
+    {
+      "id": "MUT-06",
+      "milestone": "M4",
+      "file": "audittrace/common/audit_chain.py",
+      "description": "Break hash chain linkage in append_audit_entry (always reuse genesis prev_hash)",
+      "status": "KILLED",
+      "exit_code": 1,
+      "elapsed_ms": 2760,
+      "trigger": "FAILED tests/test_outputs.py::test_m4_audit_chain_valid_and_detects_tampering"
+    },
+    {
+      "id": "MUT-07",
+      "milestone": "M4",
+      "file": "audittrace/services/ledger.py",
+      "description": "Skip double-entry debit/credit balance check",
+      "status": "KILLED",
+      "exit_code": 1,
+      "elapsed_ms": 2261,
+      "trigger": "FAILED tests/test_outputs.py::test_m5_full_4_service_cluster_e2e - assert 201..."
+    },
+    {
+      "id": "MUT-08",
+      "milestone": "M5",
+      "file": "audittrace/services/alerter.py",
+      "description": "Trigger fast_burn on single 5m window (OR instead of AND)",
+      "status": "KILLED",
+      "exit_code": 1,
+      "elapsed_ms": 1878,
+      "trigger": "FAILED tests/test_outputs.py::test_m5_full_4_service_cluster_e2e - AssertionE..."
+    }
+  ]
+}
